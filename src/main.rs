@@ -54,9 +54,6 @@ fn initialize_logging(verbosity: Verbosity<ErrorLevel>) -> io::Result<()> {
     let log_path = directory.join(LOG_FILE.clone());
     let log_file = std::fs::File::create(log_path)?;
 
-    // let log_filter = std::env::var("RUST_LOG")
-    //     .or_else(|_| std::env::var(LOG_ENV.clone()))
-    //     .unwrap_or_else(|_| format!("{}=info", env!("CARGO_CRATE_NAME")));
     let log_filter = verbosity.tracing_level_filter();
 
     let file_subscriber = tracing_subscriber::fmt::layer()
